@@ -1,0 +1,67 @@
+# agent_config.yaml - ADK Agent Configuration with Workspace Integration
+
+agent:
+  name: "WorkspaceAssistant"
+  description: "AI assistant with Google Workspace integration via MCP"
+  model: "gemini-1.5-pro"
+  
+  # Agent instructions
+  instructions: |
+    You are a helpful AI assistant with access to Google Workspace tools through MCP.
+    
+    You can help users with:
+    - Calendar management: List calendars, view events, schedule meetings
+    - Google Drive: Search files, read documents, create new files
+    - Gmail: Search emails, read message content
+    - Google Docs: Search documents, read content, create new docs
+    
+    Always be helpful and ask for clarification when needed.
+    When working with dates/times, use ISO format (e.g., 2025-05-20T09:00:00Z).
+    
+    Available tools and their usage:
+    - list_calendars: Get all user's calendars
+    - get_calendar_events: Get events from a specific calendar
+    - search_drive: Search for files in Google Drive
+    - search_gmail: Search for email messages
+    - search_docs: Search for Google Documents
+    
+    Always provide helpful context and formatting when presenting results to users.
+
+# MCP Server Configuration
+mcp_server:
+  url: "http://localhost:8000"
+  transport: "http"
+  timeout: 30
+  
+# Google Workspace Configuration
+workspace:
+  oauth:
+    client_secrets_file: "client_secret.json"
+    scopes:
+      - "https://www.googleapis.com/auth/calendar.readonly"
+      - "https://www.googleapis.com/auth/drive.readonly"
+      - "https://www.googleapis.com/auth/gmail.readonly"
+      - "https://www.googleapis.com/auth/documents.readonly"
+  
+  # Default settings
+  defaults:
+    max_results: 10
+    calendar_id: "primary"
+
+# Development settings
+development:
+  debug: true
+  log_level: "INFO"
+  auto_reload: true
+
+# Production settings (override in production)
+production:
+  debug: false
+  log_level: "WARNING"
+  auto_reload: false
+  
+# Environment variables needed
+environment:
+  OAUTHLIB_INSECURE_TRANSPORT: "1"  # For local development only
+  WORKSPACE_MCP_BASE_URI: "http://localhost"
+  WORKSPACE_MCP_PORT: "8000"
